@@ -5,7 +5,7 @@ disimpan di Workers KV, diuji otomatis, dan di-deploy lewat GitHub Actions setia
 
 - Worker: `notes-api-2023230021`
 - URL produksi: https://notes-api-2023230021.notes-api-2023230021.workers.dev/notes
-- Repository: https://github.com/WAGONEPC/notes-api-2023230021
+- Repository: https://github.com/WAGONEPC/notes-worker
 
 Endpoint:
 
