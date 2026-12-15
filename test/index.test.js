@@ -43,3 +43,13 @@ test("POST then GET returns created note", async () => {
 test("DELETE returns 405", async () => {
     assert.equal((await call("DELETE")).status, 405);
 });
+
+test("GET /notes/:id returns note, 404 if missing", async () => {
+    const env = { NOTES: fakeKV() };
+    const created = await (await call("POST", JSON.stringify({ text: "halo" }), env)).json();
+    const got = await call("GET", undefined, env, `/notes/${created.id}`);
+    assert.equal(got.status, 200);
+    assert.equal((await got.json()).text, "halo");
+    const missing = await call("GET", undefined, env, "/notes/tidak-ada");
+    assert.equal(missing.status, 404);
+});

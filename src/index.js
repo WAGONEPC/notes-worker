@@ -9,6 +9,17 @@ export default {
     async fetch(request, env) {
         const url = new URL(request.url);
 
+        const single = url.pathname.match(/^\/notes\/([^/]+)$/);
+        if (single) {
+            if (request.method !== "GET") {
+                return json({ error: "Method not allowed" }, 405);
+            }
+            const item = await env.NOTES.get(
+                `note:${decodeURIComponent(single[1])}`, "json");
+            if (!item) return json({ error: "Not found" }, 404);
+            return json(item);
+        }
+
         if (url.pathname !== "/notes") {
             return json({ error: "Not found" }, 404);
         }
