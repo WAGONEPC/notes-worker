@@ -1,0 +1,6 @@
+name = "notes-api-2023230021"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+[[kv_namespaces]]
+binding = "NOTES"
+id = "724b42d0b4924864a37e45798aea4a80"
